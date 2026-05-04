@@ -34,11 +34,11 @@ export default function RegisterPage() {
         onSubmit={handleSubmit}
         className="bg-white p-6 w-80 shadow rounded"
       >
-        <h1 className="text-xl font-bold mb-4">Register</h1>
+        <h1 className="text-xl text-gray-700 font-bold mb-4">Register</h1>
 
         <input
           placeholder="Name"
-          className="w-full border p-2 mb-2"
+          className="text-gray-500 w-full border p-2 mb-2"
           onChange={(e) =>
             setForm({ ...form, name: e.target.value })
           }
@@ -46,7 +46,7 @@ export default function RegisterPage() {
 
         <input
           placeholder="Email"
-          className="w-full border p-2 mb-2"
+          className="text-gray-500 w-full border p-2 mb-2"
           onChange={(e) =>
             setForm({ ...form, email: e.target.value })
           }
@@ -55,7 +55,7 @@ export default function RegisterPage() {
         <input
           type="password"
           placeholder="Password"
-          className="w-full border p-2 mb-4"
+          className="text-gray-500 w-full border p-2 mb-4"
           onChange={(e) =>
             setForm({ ...form, password: e.target.value })
           }
@@ -65,7 +65,7 @@ export default function RegisterPage() {
           Register
         </button>
 
-        <p className="text-sm mt-3 text-center">
+        <p className="text-gray-500 text-sm mt-3 text-center">
           Already have an account?{" "}
           <a href="/login" className="text-blue-500">
             Login

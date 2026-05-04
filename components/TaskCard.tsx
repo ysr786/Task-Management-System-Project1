@@ -50,7 +50,7 @@ export default function TaskCard({ task, refresh, setEditingTask, setOpenModal }
 
       {/* Due Date */}
       {task.dueDate && (
-        <p className={`text-xs mb-3 ${overdue ? "text-red-500 font-medium" : "text-gray-400"}`}>
+        <p className={`text-xs mb-3 ${overdue ? "text-red-500 font-medium" : "text-gray-700"}`}>
           {overdue ? "⚠ Overdue · " : "📅 "}
           {new Date(task.dueDate).toLocaleDateString()}
         </p>

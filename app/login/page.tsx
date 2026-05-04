@@ -33,11 +33,17 @@ export default function LoginPage() {
         onSubmit={handleSubmit}
         className="bg-white p-6 w-80 shadow rounded"
       >
-        <h1 className="text-xl font-bold mb-4">Login</h1>
+        {/* <h1 className="text-xl font-bold mb-4">Login</h1> */}
+        <h1 className="text-2xl font-semibold text-gray-600 mb-6 text-center">
+  Welcome Back
+</h1>
+<p className="text-sm text-gray-700 text-center mb-6">
+  Login to your account
+</p>
 
         <input
           placeholder="Email"
-          className="w-full border p-2 mb-2"
+          className="text-gray-700 w-full border p-2 mb-2"
           onChange={(e) =>
             setForm({ ...form, email: e.target.value })
           }
@@ -46,7 +52,7 @@ export default function LoginPage() {
         <input
           type="password"
           placeholder="Password"
-          className="w-full border p-2 mb-4"
+          className="text-gray-700 w-full border p-2 mb-2"
           onChange={(e) =>
             setForm({ ...form, password: e.target.value })
           }
@@ -56,7 +62,7 @@ export default function LoginPage() {
           Login
         </button>
 
-        <p className="text-sm mt-3 text-center">
+        <p className="text-sm text-gray-700 mt-3 text-center">
           No account?{" "}
           <a href="/register" className="text-blue-500">
             Register

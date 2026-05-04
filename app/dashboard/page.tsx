@@ -51,7 +51,7 @@ export default function Dashboard() {
         <div className="bg-white px-8 py-5 flex items-center justify-between border-b">
           <div>
             <h1 className="text-2xl font-bold text-gray-900">Dashboard</h1>
-            <p className="text-sm text-gray-400 mt-0.5">
+            <p className="text-sm text-gray-700 mt-0.5">
               Welcome back, {user?.name || "there"} 👋
             </p>
           </div>
@@ -67,11 +67,11 @@ export default function Dashboard() {
         {/* Stats Bar */}
         <div className="grid grid-cols-3 gap-6 px-8 py-4 mb-4">
           <div className="bg-white rounded-xl px-5 py-4 border flex items-center gap-4">
-            <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-500 font-bold text-lg">
+            <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-blue-500 font-bold text-lg">
               {todo.length}
             </div>
             <div>
-              <p className="text-xs text-gray-400">To Do</p>
+              <p className="text-xs text-gray-700">To Do</p>
               <p className="text-sm font-semibold text-gray-700">Pending tasks</p>
             </div>
           </div>
@@ -80,16 +80,16 @@ export default function Dashboard() {
               {inProgress.length}
             </div>
             <div>
-              <p className="text-xs text-gray-400">In Progress</p>
+              <p className="text-xs text-gray-700">In Progress</p>
               <p className="text-sm font-semibold text-gray-700">Active tasks</p>
             </div>
           </div>
           <div className="bg-white rounded-xl px-5 py-4 border flex items-center gap-4">
-            <div className="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center text-green-500 font-bold text-lg">
+            <div className="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center text-blue-500 font-bold text-lg">
               {completed.length}
             </div>
             <div>
-              <p className="text-xs text-gray-400">Completed</p>
+              <p className="text-xs text-gray-700">Completed</p>
               <p className="text-sm font-semibold text-gray-700">Done tasks</p>
             </div>
           </div>

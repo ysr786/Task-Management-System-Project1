@@ -1,5 +1,6 @@
 "use client";
 
+import { Cursor } from "mongoose";
 import { useEffect, useState } from "react";
 
 export default function TaskModal({
@@ -71,7 +72,7 @@ export default function TaskModal({
 
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center">
-      <div className="bg-white w-[400px] p-5 rounded shadow-lg">
+      <div className="bg-black w-[400px] p-5 rounded shadow-lg">
         <h2 className="text-xl font-bold mb-4">
           {editingTask ? "Edit Task" : "Create Task"}
         </h2>
@@ -118,11 +119,11 @@ export default function TaskModal({
           </select>
 
           {/* Buttons */}
-          <div className="flex justify-between pt-2">
+          <div  className="flex justify-between pt-2">
             <button
               type="button"
               onClick={close}
-              className="text-red-500"
+              className="text-red-500 cursor-pointer"
             >
               Cancel
             </button>
@@ -130,7 +131,7 @@ export default function TaskModal({
             <button
               type="submit"
               disabled={loading}
-              className="bg-black text-white px-4 py-2"
+              className="bg-black text-white px-4 py-2 cursor-pointer"
             >
               {loading
                 ? "Saving..."
