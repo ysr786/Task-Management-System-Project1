@@ -1,86 +1,12 @@
-// "use client";
-
-// import { useRouter } from "next/navigation";
-
-// export default function Sidebar() {
-//   const router = useRouter();
-
-//   const logout = async () => {
-//     await fetch("/api/auth/logout", { method: "POST" });
-//     router.push("/login");
-//   };
-
-//   return (
-//     <div className="w-64 bg-gray-900 text-white flex flex-col justify-between p-4">
-//       {/* Top */}
-//       <div>
-//         <h1 className="text-xl font-bold">Task Manager</h1>
-//         <p className="text-sm text-gray-300 mt-2">
-//           Welcome 👋
-//         </p>
-//       </div>
-
-//       {/* Bottom */}
-//       <button
-//         onClick={logout}
-//         className="bg-red-500 py-2 rounded"
-//       >
-//         Logout
-//       </button>
-//     </div>
-//   );
-// }
-
-
-// "use client";
-
-// import { useRouter } from "next/navigation";
-// import { LogOut, CheckSquare } from "lucide-react";
-
-// export default function Sidebar({ user }: any) {
-//   const router = useRouter();
-
-//   const logout = async () => {
-//     await fetch("/api/auth/logout", { method: "POST" });
-//     router.push("/login");
-//   };
-
-//   return (
-//     <div className="w-64 h-screen bg-white border-r flex flex-col justify-between p-5">
-//       {/* Top */}
-//       <div>
-//         <div className="flex items-center gap-2 mb-6">
-//           <CheckSquare className="text-black" />
-//           <h1 className="text-lg font-bold">Task Management System</h1>
-//         </div>
-
-//         <p className="text-sm text-gray-500">
-//           {user?.name || "User"}
-//         </p>
-
-
-//       </div>
-
-//       {/* Bottom */}
-//       <button
-//         onClick={logout}
-//         className="flex items-center gap-2 text-red-500 hover:text-red-600"
-//       >
-//         <LogOut size={18} />
-//         Logout
-//       </button>
-//     </div>
-//   );
-// }
-
-
-
-
-
 "use client";
 
 import { useRouter, usePathname } from "next/navigation";
-import { LogOut, LayoutDashboard, CheckSquare } from "lucide-react";
+import { LogOut, LayoutDashboard, CheckSquare, Zap } from "lucide-react";
+
+const navItems = [
+  { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
+  { href: "/dashboard/tasks", label: "My Tasks", icon: CheckSquare },
+];
 
 export default function Sidebar({ user }: any) {
   const router = useRouter();
@@ -91,150 +17,59 @@ export default function Sidebar({ user }: any) {
     router.push("/login");
   };
 
-  const navItem = (href: string, label: string, Icon: any) => {
-    const active = pathname === href;
-
-    return (
-      <button
-        onClick={() => router.push(href)}
-        className={`flex items-center gap-3 w-full px-3 py-2 rounded-lg transition
-          ${
-            active
-              ? "bg-red-900 text-white"
-              : "text-red-400 hover:bg-gray-800 hover:text-white"
-          }`}
-      >
-        <Icon size={18} />
-        <span className="text-sm font-medium">{label}</span>
-      </button>
-    );
-  };
-
   return (
-    <div className="w-64 h-screen bg-gray-900 text-white flex flex-col justify-between p-4">
-      
-      {/* Top Section */}
+    <aside className="w-52 h-screen bg-[#0f172a] flex flex-col justify-between py-5 px-3 shrink-0 border-r border-white/5">
+      {/* Logo */}
       <div>
-        {/* Logo */}
-        <h1 className="text-xl font-bold mb-6 tracking-tight">
-          Task Management System
-        </h1>
-
-        {/* Navigation */}
-        <div className="space-y-1">
-          {navItem("/dashboard", "Dashboard", LayoutDashboard)}
-          {navItem("/dashboard/tasks", "My Tasks", CheckSquare)}
-          
+        <div className="flex items-center gap-2.5 px-3 mb-7">
+          <div className="w-7 h-7 bg-violet-600 rounded-lg flex items-center justify-center shadow-lg shadow-violet-500/30">
+            <Zap size={13} className="text-white" fill="white" />
+          </div>
+          <span className="text-white text-sm font-bold tracking-wide">Task Management system</span>
         </div>
+
+        <p className="text-[10px] font-semibold text-slate-500 uppercase tracking-widest px-3 mb-2">Menu</p>
+
+        <nav className="space-y-0.5">
+          {navItems.map(({ href, label, icon: Icon }) => {
+            const active = pathname === href;
+            return (
+              <button
+                key={href}
+                onClick={() => router.push(href)}
+                className={`flex items-center gap-3 w-full px-3 py-2.5 rounded-lg text-sm font-medium transition-all cursor-pointer ${
+                  active
+                    ? "bg-violet-600 text-white shadow-md shadow-violet-500/20"
+                    : "text-slate-400 hover:bg-white/5 hover:text-white"
+                }`}
+              >
+                <Icon size={15} />
+                {label}
+              </button>
+            );
+          })}
+        </nav>
       </div>
 
-      {/* Bottom Section */}
-      <div className="space-y-4">
-        
-        {/* User Info */}
-        <div className="flex items-center gap-3 p-3 rounded-lg bg-gray-800">
-          <div className="w-10 h-10 flex items-center justify-center rounded-full bg-black text-white font-semibold">
+      {/* User + Logout */}
+      <div className="space-y-2 px-1">
+        <div className="flex items-center gap-2.5 px-3 py-3 rounded-xl bg-white/5 border border-white/10">
+          <div className="w-7 h-7 rounded-full bg-violet-600 flex items-center justify-center text-xs font-bold text-white shrink-0">
             {user?.name ? user.name.charAt(0).toUpperCase() : "U"}
           </div>
-
-          <div className="flex flex-col">
-            <span className="text-sm font-medium">
-              {user?.name || "User"}
-            </span>
+          <div className="min-w-0">
+            <p className="text-xs font-semibold text-white truncate">{user?.name || "User"}</p>
+            <p className="text-[10px] text-slate-500 truncate">{user?.email || "—"}</p>
           </div>
         </div>
-
-        {/* Logout */}
         <button
           onClick={handleLogout}
-          className="flex items-center gap-2 w-full px-3 py-2 text-sm text-red-400 hover:bg-red-500/10 rounded-lg transition cursor-pointer hover:bg-gray-800 transition"
+          className="flex items-center gap-2.5 w-full px-3 py-2.5 text-sm text-slate-400 hover:text-red-400 hover:bg-white/5 rounded-lg transition-all cursor-pointer"
         >
-          <LogOut size={16} />
-          Logout
+          <LogOut size={14} />
+          Sign out
         </button>
       </div>
-    </div>
+    </aside>
   );
 }
-
-
-
-
-
-
-
-
-
-
-
-// "use client";
-
-// import { useRouter, usePathname } from "next/navigation";
-// import { LogOut, LayoutDashboard, CheckSquare } from "lucide-react";
-
-// export default function Sidebar({ user }: any) {
-//   const router = useRouter();
-//   const pathname = usePathname();
-
-//   const navItem = (href: string, label: string, Icon: any) => {
-//     const active = pathname === href;
-
-//     return (
-//       <button
-//         onClick={() => router.push(href)}
-//         className={`flex items-center gap-3 w-full px-3 py-2.5 rounded-xl text-sm transition-all
-//           ${
-//             active
-//               ? "bg-white text-gray-900 shadow-sm"
-//               : "text-gray-400 hover:bg-gray-800 hover:text-white"
-//           }`}
-//       >
-//         <Icon size={18} />
-//         {label}
-//       </button>
-//     );
-//   };
-
-//   const handleLogout = async () => {
-//     await fetch("/api/auth/logout", { method: "POST" });
-//     router.push("/login");
-//   };
-
-//   return (
-//     <div className="w-64 h-screen bg-gray-900 flex flex-col justify-between p-5">
-      
-//       {/* Top */}
-//       <div>
-//         <h1 className="text-lg font-semibold text-white mb-8">
-//           Task Manager
-//         </h1>
-
-//         <div className="space-y-2">
-//           {navItem("/dashboard", "Dashboard", LayoutDashboard)}
-//           {navItem("/dashboard/tasks", "My Tasks", CheckSquare)}
-//         </div>
-//       </div>
-
-//       {/* Bottom */}
-//       <div className="space-y-4">
-//         <div className="flex items-center gap-3 p-3 bg-gray-800 rounded-xl">
-//           <div className="w-9 h-9 flex items-center justify-center rounded-full bg-gray-700 text-white font-semibold">
-//             {user?.name?.charAt(0)?.toUpperCase() || "U"}
-//           </div>
-
-//           <div className="text-sm text-white">
-//             {user?.name || "User"}
-//           </div>
-//         </div>
-
-//         <button
-//           onClick={handleLogout}
-//           className="flex items-center gap-2 w-full px-3 py-2 text-sm text-red-400 hover:bg-red-500/10 rounded-xl transition"
-//         >
-//           <LogOut size={16} />
-//           Logout
-//         </button>
-//       </div>
-//     </div>
-//   );
-// }

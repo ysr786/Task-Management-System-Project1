@@ -23,7 +23,7 @@ export default function TaskColumn({ title, tasks, refresh, setEditingTask, setO
 
   return (
     // <div className="flex flex-col bg-gray-50 rounded-2xl p-4 min-h-[500px]">
-    <div className="flex flex-col bg-white rounded-2xl p-5 border shadow-sm min-h-[500px]">
+    <div className="flex flex-col bg-white rounded-2xl p-5 border shadow-sm h-fit">
       {/* Column Header */}
       <div className="flex items-center justify-between mb-5 pb-2 border-b">
         <div className="flex items-center gap-2">
